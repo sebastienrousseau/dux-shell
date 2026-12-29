@@ -76,7 +76,16 @@ Singleton {
     property int _hotplugBounces: 0
     readonly property int maxHotplugBounces: 2
 
+    property real _screensWokeAt: 0
+
+    // The key that turns the screens on arrives just before or just after monitorsOff changes.
+    function isWaking() {
+        return monitorsOff || Date.now() - _screensWokeAt < 50;
+    }
+
     onMonitorsOffChanged: {
+        if (!monitorsOff)
+            _screensWokeAt = Date.now();
         _hotplugPowerOffSent = false;
         _hotplugBounces = 0;
     }

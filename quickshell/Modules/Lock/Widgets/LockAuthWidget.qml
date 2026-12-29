@@ -735,6 +735,12 @@ Item {
 
                         root.pam.retryFprintOnActivity();
 
+                        // This key only turns the screen on.
+                        if (IdleService.isWaking()) {
+                            event.accepted = true;
+                            return;
+                        }
+
                         if (root.unlocking) {
                             event.accepted = true;
                             return;
