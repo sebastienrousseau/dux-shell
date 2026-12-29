@@ -170,6 +170,7 @@ Singleton {
 
     signal micMuteChanged
     signal micVolumeChanged
+    signal sinkVolumeHeld
     signal audioOutputCycled(string deviceName, string deviceIcon)
     signal deviceAliasChanged(string nodeName, string newAlias)
     signal wireplumberReloadStarted
@@ -1916,8 +1917,10 @@ Singleton {
         if (audio.muted)
             audio.muted = false;
 
-        if (newVolume === currentVolume)
+        if (newVolume === currentVolume) {
+            root.sinkVolumeHeld();
             return newVolume;
+        }
 
         root.writingSinkVolume = true;
         root.setNodeVolume(root.sink, newVolume / 100);
