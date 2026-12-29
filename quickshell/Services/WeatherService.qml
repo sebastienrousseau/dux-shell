@@ -716,7 +716,7 @@ Singleton {
     }
 
     function tryBigDataCloud(lat, lon, reqId) {
-        const url = "https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=" + lat + "&longitude=" + lon + "&localityLanguage=zh";
+        const url = "https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=" + lat + "&longitude=" + lon + "&localityLanguage=en";
         bigDataCloudFetcher.command = lowPriorityCmd.concat(fetchCmd, [url]);
         bigDataCloudFetcher.reqId = reqId;
         bigDataCloudFetcher.running = true;
